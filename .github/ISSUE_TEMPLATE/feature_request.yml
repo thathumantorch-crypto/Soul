@@ -1,0 +1,22 @@
+name: Feature request
+description: Propose a language or runtime improvement
+title: "[feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What agent problem does this solve?
+      description: Soul syntax earns its place by serving agent work. Start with the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed syntax or behaviour
+      render: text
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Why existing syntax cannot serve this
+      description: Soul keeps one way to write common constructs, so this matters.

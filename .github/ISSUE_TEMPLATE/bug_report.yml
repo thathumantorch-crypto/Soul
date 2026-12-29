@@ -1,0 +1,37 @@
+name: Bug report
+description: Something in Soul behaves incorrectly
+title: "[bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: program
+    attributes:
+      label: Soul program
+      description: A minimal .soul file that reproduces the problem
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command you ran
+      placeholder: python3 soul.py run program.soul
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: 3.12

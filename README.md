@@ -2,6 +2,10 @@
 
 ![Soul logo](assets/logo.svg)
 
+[![Tests](https://github.com/thathumantorch-crypto/Soul/actions/workflows/tests.yml/badge.svg)](https://github.com/thathumantorch-crypto/Soul/actions/workflows/tests.yml)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+
 A programming language designed for AI agents, created for Greg on
 December 29, 2026. Version 0.8 is a working interpreter, not a sketch.
 
@@ -315,3 +319,14 @@ A host program registers the real tools. Soul enforces the grants:
   evidence citations, context blocks, wall-clock timeouts,
   compiled versus interpreted equivalence, and the language
   server protocol
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). The short version: tool
+effects are granted, never assumed, delegated authority only
+narrows, and behaviour without a test is a rumour.
+
+## License
+
+Soul is licensed under the MIT License. See
+[LICENSE](LICENSE) for the full text. Copyright 2026 Greg King.
