@@ -1,0 +1,14 @@
+# Side effects that matter wait for a human yes.
+# Run without flags and it asks. Run with --approve-all and it proceeds.
+goal "Draft a message, then send it only with approval"
+can use text.length
+cannot spend
+
+let draft = "Your weekly update is ready."
+say "Draft (" + tool text.length(draft) + " characters): " + draft
+
+approve "Send this message to the mailing list" {
+    say "Sending now. (In a real host, a send tool would run here.)"
+}
+
+say "Done. Nothing was sent without approval."

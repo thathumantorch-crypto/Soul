@@ -1,0 +1,33 @@
+# Soul v0.5: context blocks. A long task declares, before its
+# context fills, what is kept verbatim, what may be summarised,
+# and what may be dropped. Compaction then follows the declaration
+# instead of improvising under pressure.
+goal "Research the launch over many steps without losing the thread"
+budget steps 20000
+
+context limit 90 tokens {
+    keep decisions, constraints
+    summarise findings
+    drop raw
+}
+
+note decisions "Greg approved the launch post for Tuesday evening."
+note constraints "No politics on the business accounts. Promo only in Kindle+ groups."
+
+# Raw material is useful while there is room, and first to go.
+repeat 4 times {
+    note raw "Raw page text with navigation, footers, cookie notices, and unrelated sidebars that nobody needs to keep verbatim in context."
+}
+
+# Findings accumulate, then compact into a summary when needed.
+note findings "The listing shows Book One live at 4.99 with Kindle+ enrolment confirmed on the page."
+note findings "Follower growth continued this week, with the strongest response on the quote card format."
+note findings "Two reader groups allow promo posts, and both require genuine participation first."
+note findings "The reel cover check caught a wrong thumbnail before publishing, which saved a repost."
+
+compact context
+
+ensure context tokens <= 90 else "context is over its declared limit"
+
+say context brief
+say "Context entries held: " + context entries

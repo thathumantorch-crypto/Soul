@@ -1,0 +1,33 @@
+# Soul v0.2: a plan of named steps, with retry, fallback,
+# a per-step limit, and delegation to a child agent that can
+# only receive capabilities this program already holds.
+# Run it through the host demo, which registers a delegate handler:
+#   python3 examples/run_plan_demo.py
+goal "Research the topic, verify the result, and store a summary"
+can use text.upper, list.length
+can delegate
+cannot spend, send
+budget steps 20000
+
+plan "Research and summarise" {
+    step "Gather findings" retry 2 within 500 steps {
+        let findings = ["epic fantasy series", "Book One is live"]
+        say "Gathered " + tool list.length(findings) + " findings."
+    } fallback {
+        let findings = ["no findings gathered"]
+        say "Falling back to an empty summary."
+    }
+
+    step "Ask a child agent" retry 1 {
+        let report = delegate "Summarise the findings in one line" can use text.upper budget steps 5000
+        say "Child report: " + report
+    }
+
+    step "Verify and store" {
+        ensure tool list.length(findings) >= 1 else "nothing to store"
+        remember summary = findings
+        say tool text.upper("summary stored")
+    }
+}
+
+say "Plan complete."

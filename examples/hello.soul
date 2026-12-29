@@ -1,0 +1,16 @@
+# Soul says what it is for before it does anything.
+goal "Greet Greg and prove the basics work"
+budget steps 1000
+
+fn greet(name) {
+    return "Hello, " + name
+}
+
+let message = greet("Greg")
+say message
+
+repeat 3 times {
+    say "Soul is awake."
+}
+
+ensure message == "Hello, Greg" else "the greeting came out wrong"

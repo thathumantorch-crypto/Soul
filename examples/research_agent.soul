@@ -1,0 +1,23 @@
+# An agent task with explicit permissions, memory, and uncertainty.
+goal "Summarise what we know about the topic and store it"
+can use text.upper, list.length, list.join
+cannot spend, send
+budget steps 5000
+
+let topic = "Ordon Saga"
+let findings = ["epic fantasy series", "Book One is live", "growing audience"]
+
+# A belief is not a fact. It carries how sure we are and why.
+let audience = believe "growing" confidence 0.8 because "follower count trend"
+
+remember topic = topic
+remember audience = audience.value
+
+let headline = tool text.upper(topic)
+say headline
+say "Findings: " + tool list.join(findings, sep="; ")
+say "Audience: " + audience
+say "Stored topic: " + recall topic
+
+ensure tool list.length(findings) == 3 else "expected three findings"
+ensure audience.confidence >= 0.5 else "not confident enough to report"

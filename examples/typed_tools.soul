@@ -1,0 +1,26 @@
+# Soul v0.3: typed tool schemas. The schema is the contract.
+# Inputs are checked before the tool runs, so a bad call has no
+# effect. The output is checked after, so a tool that breaks its
+# promise is rejected instead of trusted.
+# Run it through the host demo, which registers a demo search tool:
+#   python3 examples/run_typed_demo.py
+goal "Search for the topic and report the top results"
+can use web.search, list.length
+cannot spend, send
+budget steps 10000
+
+tool web.search {
+    input query: text, limit: number = 3
+    output list<text>
+}
+
+plan "Search and report" {
+    step "Search" retry 1 {
+        let results = tool web.search("Ordon Saga", limit=2)
+        say "Found " + tool list.length(results) + " results."
+        say results
+        remember results = results
+    } fallback {
+        say "Search failed or broke its contract. Reporting nothing."
+    }
+}

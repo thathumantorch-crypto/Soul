@@ -1,0 +1,28 @@
+# Soul v0.6: wall-clock timeouts at three levels. The tool schema
+# promises how long a call may take, the step bounds the attempt,
+# and the program carries an overall time budget. A timeout means
+# Soul stops waiting. It does not pretend the host work was
+# cancelled, so the fallback reports honestly instead of retrying
+# a side effect blindly.
+# Run it through the host demo, which registers a slow search tool:
+#   python3 examples/run_timeout_demo.py
+goal "Search without hanging the whole task"
+can use web.search
+cannot spend, send
+budget steps 20000
+budget time 30 seconds
+
+tool web.search {
+    input query: text, limit: number = 3
+    output list<text>
+    timeout 1 seconds
+}
+
+plan "Search with a deadline" {
+    step "Search" timeout 5 seconds {
+        let results = tool web.search("Ordon Saga", limit=2)
+        say results
+    } fallback {
+        say "Search timed out. Reporting that plainly instead of waiting forever."
+    }
+}

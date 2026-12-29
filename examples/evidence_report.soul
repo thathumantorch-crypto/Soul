@@ -1,0 +1,25 @@
+# Soul v0.4: evidence citations. A claim carries its sources
+# through computation, and report renders numbered citations.
+# An uncited claim is marked, never dressed up as sourced.
+goal "Report what we know, with sources attached"
+budget steps 5000
+
+let listing = evidence "Amazon listing for The God Who Felt" at "amazon.com/dp/B0HKPTWBKV"
+let dashboard = evidence "KDP bookshelf" at "kdp.amazon.com/bookshelf"
+let followers = evidence "Follower count trend" at "account analytics"
+
+let live = claim "Book One is live" supported by listing, dashboard confidence 0.95
+let audience = claim "The audience is growing" supported by followers confidence 0.8
+
+# Citations travel through computation. The combined claim keeps
+# both sources, at the weaker confidence.
+let summary = live + " and the audience is growing"
+
+ensure cited live else "the launch claim needs a source"
+ensure cited summary else "the summary lost its citations"
+
+remember launch_claim = live
+
+report live, audience, summary
+
+say "Remembered claim: " + recall launch_claim

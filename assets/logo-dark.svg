@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 512" role="img" aria-label="Soul, a language for AI agents">
+
+  <defs>
+    <linearGradient id="tileGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121C30"/>
+      <stop offset="100%" stop-color="#0A101E"/>
+    </linearGradient>
+    <linearGradient id="soulGradient" x1="0%" y1="0%" x2="35%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#F5C451"/>
+    </linearGradient>
+    <mask id="sCutout">
+      <rect width="512" height="512" fill="black"/>
+      <path d="M 336 54 C 356 128, 428 178, 428 272 C 428 368, 352 438, 256 438 C 160 438, 84 368, 84 272 C 84 204, 128 158, 176 108 C 184 158, 208 190, 238 204 C 226 142, 268 92, 336 54 Z" fill="white"/>
+      <path d="M 326 250 C 300 216, 206 216, 199 262 C 192 309, 322 300, 326 348 C 330 397, 226 406, 189 366" fill="none" stroke="black" stroke-width="40"
+            stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112"
+        fill="url(#tileGradient)"/>
+  <!-- Soul flame with the S cut through in negative space. -->
+  <rect width="512" height="512" fill="url(#soulGradient)"
+        mask="url(#sCutout)"/>
+  <!-- Spark: the point of contact with the outside world. -->
+  <circle cx="398" cy="108" r="14" fill="#F5C451"/>
+  <circle cx="432" cy="156" r="7" fill="#2DD4BF"/>
+
+  <text x="585" y="292" font-family="Noto Sans, DejaVu Sans, sans-serif"
+        font-size="205" font-weight="700" letter-spacing="-4"
+        fill="#F8FAFC">soul</text>
+  <text x="592" y="372" font-family="Noto Sans, DejaVu Sans, sans-serif"
+        font-size="40" font-weight="600" letter-spacing="9"
+        fill="#2DD4BF">A LANGUAGE FOR AI AGENTS</text>
+</svg>
