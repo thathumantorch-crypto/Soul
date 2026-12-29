@@ -24,8 +24,8 @@ languages leave to convention:
   repair        errors carry a code, a line, and a fix hint an
                 agent can act on without guessing
 
-Run:    python3 soul.py run examples/hello.soul
-Check:  python3 soul.py check examples/hello.soul
+Run:    soul run examples/hello.soul
+Check:  soul check examples/hello.soul
 """
 
 from __future__ import annotations
@@ -40,6 +40,8 @@ import time
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
+
+__version__ = "0.8.0"
 
 
 # ---------------------------------------------------------------- errors
@@ -3388,7 +3390,9 @@ class SoulLanguageServer:
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        prog="soul", description="Soul v0.8, a language for AI agents")
+        prog="soul", description="Soul, a language for AI agents")
+    parser.add_argument("--version", action="version",
+                        version=f"soul {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     run_p = sub.add_parser("run", help="run a .soul program")

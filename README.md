@@ -17,21 +17,31 @@ a budget that stops runaway loops, and errors it can repair from
 without guessing. Soul makes those the language itself instead of
 conventions layered on top.
 
+## Install
+
+Soul requires Python 3.10 or newer and has no other dependencies.
+
+    pip install git+https://github.com/thathumantorch-crypto/Soul
+
+That installs the `soul` command and the `soul` Python module for
+host embedding. From a clone, `pip install .` does the same, and
+`python3 soul.py ...` still works without installing.
+
 ## Quick start
 
 Check a program without running it (parse plus capability audit):
 
-    python3 soul.py check examples/research_agent.soul
+    soul check examples/research_agent.soul
 
 Run it:
 
-    python3 soul.py run examples/research_agent.soul
+    soul run examples/research_agent.soul
 
 Run with the structured trace, persistent memory, or pre-approval:
 
-    python3 soul.py run examples/research_agent.soul --trace
-    python3 soul.py run examples/research_agent.soul --memory memory.json
-    python3 soul.py run examples/approval_gate.soul --approve-all
+    soul run examples/research_agent.soul --trace
+    soul run examples/research_agent.soul --memory memory.json
+    soul run examples/approval_gate.soul --approve-all
 
 Run the tests:
 
@@ -226,7 +236,7 @@ cancellation should run tools in a separate process.
 
 ## Compiling to Python (v0.7)
 
-    python3 soul.py compile examples/hello.soul -o hello.py
+    soul compile examples/hello.soul -o hello.py
     PYTHONPATH=. python3 hello.py
 
 The compiler turns Soul into readable Python. Control flow,
@@ -253,7 +263,7 @@ real generated output.
 
 ## Language server (v0.8)
 
-    python3 soul.py lsp
+    soul lsp
 
 Soul speaks the Language Server Protocol over stdio, so any
 editor with an LSP client can use it. Point the client at

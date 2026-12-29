@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soul-lang"
+version = "0.8.0"
+description = "Soul, a programming language designed for AI agents"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Greg King" },
+]
+keywords = [
+    "ai-agents",
+    "programming-language",
+    "llm",
+    "capabilities",
+    "interpreter",
+    "compiler",
+    "language-server",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Compilers",
+    "Topic :: Software Development :: Interpreters",
+]
+
+[project.urls]
+Homepage = "https://github.com/thathumantorch-crypto/Soul"
+Repository = "https://github.com/thathumantorch-crypto/Soul"
+Issues = "https://github.com/thathumantorch-crypto/Soul/issues"
+Changelog = "https://github.com/thathumantorch-crypto/Soul/blob/main/CHANGELOG.md"
+
+[project.scripts]
+soul = "soul:main"
+
+[tool.setuptools]
+py-modules = ["soul"]
